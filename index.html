@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Le Cercle — Contenu Exclusif 🔥</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{height:100%;overflow:hidden}
+  body{
+    height:100%;
+    background:#06060a;
+    font-family:'Space Grotesk',sans-serif;
+    color:#fff;
+    overflow:hidden;
+  }
+
+  /* ═══════ FULLSCREEN SCROLLING GRID ═══════ */
+  .scroll-bg{
+    position:fixed;inset:0;z-index:0;
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+    padding:0;
+    opacity:.8;
+  }
+  .scroll-row{
+    display:flex;
+    gap:5px;
+    width:max-content;
+    flex:1;
+    min-height:0;
+  }
+  .scroll-row.left{animation:sl var(--spd) linear infinite}
+  .scroll-row.right{animation:sr var(--spd) linear infinite}
+  @keyframes sl{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+  @keyframes sr{0%{transform:translateX(-50%)}100%{transform:translateX(0)}}
+
+  .thumb{
+    height:100%;
+    aspect-ratio:1/1;
+    border-radius:8px;
+    flex-shrink:0;
+    position:relative;
+    overflow:hidden;
+    filter:blur(1px);
+  }
+  .thumb .emoji{
+    position:absolute;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    font-size:36px;
+    filter:blur(0.5px);
+    opacity:.7;
+    line-height:1;
+  }
+
+  .bg-overlay{
+    position:fixed;inset:0;z-index:1;
+    background:
+      radial-gradient(ellipse 60% 45% at 50% 42%, rgba(6,6,10,0.3), rgba(6,6,10,0.94) 65%);
+    pointer-events:none;
+  }
+
+  /* ═══════ PAGE — scrollable on mobile ═══════ */
+  .page{
+    position:relative;z-index:2;
+    height:100%;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:24px 16px 32px;
+    pointer-events:none;
+  }
+  .page>*{pointer-events:auto}
+  .page-spacer{flex:1;min-height:10px}
+
+  /* ═══════ BRAND ═══════ */
+  .brand{text-align:center;margin-bottom:18px;animation:fadeDown .5s ease-out;flex-shrink:0}
+  @keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+  .brand h1{
+    font-family:'Archivo Black',sans-serif;
+    font-size:2.4rem;text-transform:uppercase;letter-spacing:.06em;line-height:1;
+    background:linear-gradient(135deg,#ff1a3d,#ff6b35);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    filter:drop-shadow(0 0 30px rgba(255,40,60,0.5));
+  }
+  .brand .subtitle{
+    font-size:.75rem;color:rgba(255,255,255,.45);
+    letter-spacing:.2em;text-transform:uppercase;margin-top:5px;
+  }
+  .live-dot{
+    display:inline-block;width:7px;height:7px;border-radius:50%;
+    background:#ff3a5c;margin-right:5px;
+    animation:pulse 1.5s ease-in-out infinite;vertical-align:middle;
+  }
+  @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,58,92,0.6)}50%{opacity:.7;box-shadow:0 0 0 5px rgba(255,58,92,0)}}
+
+  /* ═══════ CARD — full width mobile ═══════ */
+  .card{
+    width:100%;
+    max-width:420px;
+    border-radius:16px;
+    overflow:hidden;
+    background:rgba(10,10,14,0.92);
+    backdrop-filter:blur(20px) saturate(1.2);
+    border:1px solid rgba(255,255,255,0.08);
+    box-shadow:
+      0 0 60px rgba(255,30,60,0.1),
+      0 20px 50px rgba(0,0,0,0.5);
+    animation:popUp .6s cubic-bezier(.16,1,.3,1);
+    flex-shrink:0;
+  }
+  @keyframes popUp{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+  .card-inner{padding:28px 22px 24px}
+
+  /* ═══════ FORM ═══════ */
+  .form-heading{
+    font-size:.9rem;font-weight:400;
+    color:rgba(255,255,255,.65);margin-bottom:20px;line-height:1.6;
+    text-align:center;
+  }
+  .form-heading strong{color:#ff3a5c;font-weight:600}
+
+  .input-row{
+    display:flex;align-items:center;background:rgba(255,255,255,0.93);
+    border-radius:10px;margin-bottom:10px;cursor:pointer;
+    transition:all .2s;overflow:hidden;
+    /* Big touch target */
+    min-height:52px;
+  }
+  .input-row:active{background:#fff;box-shadow:0 0 0 2px rgba(255,58,92,0.35);transform:scale(0.98)}
+  .input-icon{
+    width:50px;display:flex;align-items:center;justify-content:center;
+    font-size:1rem;color:#666;background:rgba(0,0,0,0.05);align-self:stretch;flex-shrink:0;
+  }
+  .input-row input{
+    flex:1;border:none;background:transparent;padding:15px 14px;
+    font-size:.9rem;font-family:'Space Grotesk',sans-serif;color:#222;outline:none;
+    cursor:pointer;
+  }
+  .input-row input::placeholder{color:#999}
+
+  /* ═══════ OFFER SCRIPT BOX ═══════ */
+  #offer-box{
+    width:100%;
+    margin:4px 0 8px;
+    border-radius:10px;
+    overflow:hidden;
+  }
+  /* Style les éléments générés par le script */
+  #offer-box iframe,
+  #offer-box form,
+  #offer-box div{
+    max-width:100%!important;
+    width:100%!important;
+    border-radius:10px;
+  }
+  #offer-box input[type="text"],
+  #offer-box input[type="email"],
+  #offer-box input[type="password"]{
+    width:100%!important;
+    padding:13px 14px!important;
+    border-radius:8px!important;
+    border:none!important;
+    font-size:.9rem!important;
+    font-family:'Space Grotesk',sans-serif!important;
+    margin-bottom:8px!important;
+    min-height:52px!important;
+  }
+  #offer-box button,
+  #offer-box input[type="submit"]{
+    width:100%!important;
+    padding:15px!important;
+    border:none!important;
+    border-radius:10px!important;
+    font-size:1rem!important;
+    font-weight:700!important;
+    min-height:54px!important;
+    cursor:pointer!important;
+  }
+
+  .btn-main{
+    display:block;width:100%;padding:16px;border:none;border-radius:12px;
+    font-family:'Archivo Black',sans-serif;font-size:1rem;
+    letter-spacing:.12em;text-transform:uppercase;color:#fff;cursor:pointer;
+    background:linear-gradient(135deg,#ff1a3d,#ff5a2f);
+    box-shadow:0 4px 24px rgba(255,40,60,0.45),inset 0 1px 0 rgba(255,255,255,0.15);
+    transition:all .2s;position:relative;overflow:hidden;
+    margin-top:6px;
+    /* Big touch */
+    min-height:54px;
+  }
+  .btn-main::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent);animation:shine 3s ease-in-out infinite}
+  @keyframes shine{0%,100%{left:-100%}50%{left:100%}}
+  .btn-main:active{transform:scale(0.97)}
+
+  /* Social proof */
+  .social-proof{
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    margin-top:14px;font-size:.68rem;color:rgba(255,255,255,.35);
+    flex-wrap:wrap;
+  }
+  .sp-item{display:flex;align-items:center;gap:4px}
+  .sp-item b{color:#ff5a2f;font-weight:600}
+  .sp-item .green{color:#00e676}
+  .sp-avatars{display:flex;margin-right:4px}
+  .sp-avatars span{
+    width:18px;height:18px;border-radius:50%;
+    border:2px solid rgba(10,10,14,0.9);
+    margin-right:-5px;display:block;
+  }
+
+  /* ═══════ DIVIDER ═══════ */
+  .card-sep{
+    height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,0.06),transparent);
+    margin:0;
+  }
+
+  /* ═══════ BENEFITS — horizontal scroll on mobile ═══════ */
+  .benefits-section{padding:18px 22px 8px}
+  .ben-title{
+    font-family:'Archivo Black',sans-serif;font-size:.85rem;
+    text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px;
+    color:rgba(255,255,255,.8);text-align:center;
+  }
+  .ben-scroll{
+    display:flex;gap:8px;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    padding-bottom:12px;
+    scrollbar-width:none;
+  }
+  .ben-scroll::-webkit-scrollbar{display:none}
+  .ben-chip{
+    flex-shrink:0;
+    display:flex;align-items:center;gap:6px;
+    padding:8px 14px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.06);
+    font-size:.75rem;
+    color:rgba(255,255,255,.6);
+    white-space:nowrap;
+  }
+  .ben-chip .dot{
+    width:16px;height:16px;border-radius:50%;flex-shrink:0;
+    background:linear-gradient(135deg,#00c853,#00e676);
+    display:flex;align-items:center;justify-content:center;
+    font-size:.5rem;color:#fff;font-weight:700;
+  }
+
+  /* ═══════ BOTTOM BAR ═══════ */
+  .bottom-bar{
+    padding:14px 22px 18px;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:10px;
+  }
+  .online-info{
+    font-size:.65rem;color:rgba(255,255,255,.3);
+    display:flex;align-items:center;gap:4px;
+  }
+  .online-info .dot{
+    width:6px;height:6px;border-radius:50%;
+    background:#00e676;
+    animation:pulse 2s ease-in-out infinite;
+  }
+  .online-info b{color:#00e676;font-weight:600}
+
+  .btn-login{
+    padding:10px 22px;
+    border:1.5px solid rgba(255,255,255,0.15);border-radius:8px;
+    background:transparent;color:rgba(255,255,255,.55);
+    font-family:'Space Grotesk',sans-serif;font-size:.78rem;font-weight:500;
+    cursor:pointer;transition:all .2s;white-space:nowrap;
+    min-height:42px;
+  }
+  .btn-login:active{border-color:#ff3a5c;color:#ff3a5c}
+
+  .foot{
+    margin-top:14px;text-align:center;
+    font-size:.5rem;color:rgba(255,255,255,.08);
+    letter-spacing:.06em;text-transform:uppercase;
+    flex-shrink:0;
+  }
+
+  /* ═══════ DESKTOP — side by side layout ═══════ */
+  @media(min-width:640px){
+    .brand h1{font-size:3rem}
+    .card{max-width:820px;display:flex;flex-direction:row}
+    .card-inner{flex:1.3;border-right:1px solid rgba(255,255,255,0.04)}
+    .right-col{flex:0.85;display:flex;flex-direction:column;justify-content:center;padding:36px 28px}
+    .card-sep{display:none}
+    .benefits-section{padding:0 0 16px}
+    .ben-scroll{flex-direction:column;overflow:visible}
+    .ben-chip{border-radius:8px;padding:10px 14px}
+    .bottom-bar{padding:0;flex-direction:column;gap:14px}
+    .bottom-bar .online-info{order:2}
+    .thumb .emoji{font-size:48px}
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-bg" id="scrollBg"></div>
+<div class="bg-overlay"></div>
+
+<div class="page">
+  <div class="page-spacer"></div>
+
+  <div class="brand">
+    <h1>Le Cercle</h1>
+    <div class="subtitle"><span class="live-dot"></span>Contenu exclusif 🔥 — Accès privé</div>
+  </div>
+
+  <div class="card">
+    <!-- FORM -->
+    <div class="card-inner">
+      <p class="form-heading">🔥 Rejoins <strong>Le Cercle</strong> et accède à du contenu exclusif que tu ne trouveras nulle part ailleurs</p>
+      <!-- Script d'offre -->
+      <div id="offer-box"></div>
+      <script>
+        // Injecte le script dans le container
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://c.opfourpro.net/8/js/script.js?id=nP5Je';
+        document.getElementById('offer-box').appendChild(s);
+      </script>
+      <div class="social-proof">
+        <div class="sp-item">
+          <div class="sp-avatars">
+            <span style="background:linear-gradient(135deg,#e8a090,#c07868)"></span>
+            <span style="background:linear-gradient(135deg,#d09888,#a87060)"></span>
+            <span style="background:linear-gradient(135deg,#e0b0a0,#b88878)"></span>
+          </div>
+          <b id="counter">38</b> inscrits aujourd'hui
+        </div>
+        <div class="sp-item"><span class="green">⚡</span> Accès en 30 secondes</div>
+      </div>
+    </div>
+
+    <div class="card-sep"></div>
+
+    <!-- RIGHT COL (benefits + login) -->
+    <div class="right-col">
+      <div class="benefits-section">
+        <div class="ben-title">Vos avantages</div>
+        <div class="ben-scroll">
+          <div class="ben-chip"><div class="dot">✓</div>15 000+ membres</div>
+          <div class="ben-chip"><div class="dot">✓</div>Paiement sécurisé</div>
+          <div class="ben-chip"><div class="dot">✓</div>Nouveau contenu chaque jour</div>
+          <div class="ben-chip"><div class="dot">✓</div>Accès 24h/24</div>
+        </div>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="online-info"><span class="dot"></span><b id="onlineCount">163</b> en ligne</div>
+        <button class="btn-login" onclick="triggerOffer()">Déjà un compte ? Se connecter</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-spacer"></div>
+  <div class="foot">© 2026 Le Cercle — Réservé aux adultes (18+)</div>
+</div>
+
+<script>
+const S = ['👙','🍑','💋','🔥','🍒','💦','👅','🫦','💜','🖤','❤️‍🔥','😈'];
+
+const BG = [
+  ['#7a2e58','#c24878','#4a1838'],['#a81e3e','#d84868','#6a1428'],
+  ['#5e3080','#884cb0','#361a52'],['#7e1838','#501028','#a82848'],
+  ['#2e3e90','#4e5ec0','#1e2260'],['#6e2e8c','#9e42b8','#401858'],
+  ['#b83858','#e06080','#8a2240'],['#422070','#6e38a0','#2a1248'],
+  ['#9e2c48','#cc5070','#6e1c38'],['#243080','#4050b0','#141e55'],
+  ['#8a2868','#b84888','#5a1840'],['#1e2040','#384080','#0e1028'],
+  ['#a83858','#d06080','#7a2238'],['#622488','#8e42ac','#3c1458'],
+  ['#c04070','#e87898','#922c50'],['#502268','#7a3e98','#301240'],
+  ['#962240','#c24060','#6a1830'],['#384098','#5a62c0','#222860'],
+  ['#7e3070','#ae5098','#501e48'],['#b03850','#e06070','#802830'],
+];
+
+const container = document.getElementById('scrollBg');
+const vh = window.innerHeight;
+const rowCount = Math.max(6, Math.ceil(vh / 75));
+const speeds = [38,33,42,35,40,36,44,32,41,37];
+
+for(let r = 0; r < rowCount; r++){
+  const row = document.createElement('div');
+  const dir = r % 2 === 0 ? 'left' : 'right';
+  const spd = speeds[r % speeds.length];
+  row.className = `scroll-row ${dir}`;
+  row.style.setProperty('--spd', spd + 's');
+  let html = '';
+  const count = 20;
+  for(let i = 0; i < count; i++){
+    const bg = BG[(i + r * 3) % BG.length];
+    const si = (i + r) % S.length;
+    const angle = 125 + ((i + r) * 7) % 50;
+    const grad = `linear-gradient(${angle}deg,${bg[0]},${bg[1]},${bg[2]})`;
+    html += `<div class="thumb" style="background:${grad}"><span class="emoji">${S[si]}</span></div>`;
+  }
+  row.innerHTML = html + html;
+  container.appendChild(row);
+}
+
+// Counters
+let count = 38;
+setInterval(()=>{
+  count += Math.random() < 0.4 ? 1 : 0;
+  document.getElementById('counter').textContent = count;
+},4000 + Math.random()*3000);
+
+let online = 163;
+setInterval(()=>{
+  online += Math.floor(Math.random()*3)-1;
+  online = Math.max(148, Math.min(178, online));
+  document.getElementById('onlineCount').textContent = online;
+},3000);
+
+// Offer
+function triggerOffer(){
+  // window.location.href = 'TON_LIEN_ICI';
+  console.log('🔓 Script offre déclenché');
+}
+document.querySelectorAll('a').forEach(a=>{
+  a.addEventListener('click',e=>{e.preventDefault();triggerOffer()});
+});
+</script>
+
+</body>
+</html>
